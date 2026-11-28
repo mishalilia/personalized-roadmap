@@ -1467,3 +1467,43 @@ def test_an_option_a_question_does_not_have_is_refused(curriculum, questions):
         {"pets": "two cats"},
     ):
         assert client.post("/level", json={"answers": answers}).status_code == 422
+
+
+def test_a_school_asks_for_a_pilot_and_reviewers_read_it(curriculum, questions):
+    site = site_for(
+        Roadmap(curriculum, questions, llm=None), reviewers={"reviewer@example.com"}
+    )
+    visitor = site.learner()
+
+    sent = visitor.post(
+        "/leads",
+        json={
+            "name": "Ji-won Park",
+            "email": "ji-won@school.example",
+            "school": "Code School",
+            "learners": "100-1,000",
+            "message": "We would like to try it on our Python course.",
+        },
+    )
+    assert sent.status_code == 201, sent.text
+
+    listed = site.signed_in("reviewer@example.com").get("/review/leads").json()
+    assert [(lead["school"], lead["email"]) for lead in listed] == [
+        ("Code School", "ji-won@school.example")
+    ]
+    assert site.signed_in().get("/review/leads").status_code == 403
+
+
+def test_a_pilot_request_needs_a_reply_address_and_a_bot_is_dropped(
+    curriculum, questions
+):
+    site = site_for(
+        Roadmap(curriculum, questions, llm=None), reviewers={"reviewer@example.com"}
+    )
+    visitor = site.learner()
+    form = {"name": "A", "email": "not an address", "school": "S"}
+
+    assert visitor.post("/leads", json=form).status_code == 422
+    bot = {**form, "email": "bot@spam.example", "trap": "https://spam.example"}
+    assert visitor.post("/leads", json=bot).status_code == 201
+    assert site.signed_in("reviewer@example.com").get("/review/leads").json() == []

@@ -104,6 +104,7 @@ from .project_files import (
     read_github,
 )
 from .project_review import ProjectReview, ProjectReviewer
+from .leads import Lead, LeadIn, LeadStore
 from .question_reports import QuestionReport, QuestionReportIn, QuestionReportStore
 from .service import Roadmap
 from .submissions import (
@@ -286,6 +287,10 @@ class AttemptRequest(BaseModel):
 class AttemptResponse(BaseModel):
     grade: Grade
     path: LearningPath
+
+
+class LeadRequest(LeadIn):
+    trap: str = ""  # a field people never see; bots fill it in
 
 
 class ModuleAction(BaseModel):
@@ -546,6 +551,7 @@ def create_app(
     embed_dir: Path | None = None,
     public_url: str | None = None,
     embed_themes: EmbedThemes | None = None,
+    leads: LeadStore | None = None,
 ) -> FastAPI:
     """`editions` newest first: new paths use the first. `profiles` are invented learners a demo can
     start from. `accounts` keeps learners' accounts and paths; in memory unless given.
@@ -553,6 +559,7 @@ def create_app(
     newest = editions[0]
     by_version = {edition.version: edition for edition in editions}
     reports = question_reports or QuestionReportStore(Path(":memory:"))
+    requests_in = leads or LeadStore(Path(":memory:"))
     store = accounts or AccountStore(Path(":memory:"))
 
     def with_current_modules(path: LearningPath) -> LearningPath:
@@ -1482,6 +1489,25 @@ def create_app(
             raise HTTPException(403, "Only reviewers can do this.")
         return account
 
+    # Pilot requests from the landing page's form
+    lead_limit = RateLimiter(5, 3600)
+
+    @app.post("/leads", status_code=201)
+    def send_lead(body: LeadRequest, request: Request) -> dict[str, bool]:
+        """A school asks for a pilot. A filled `trap` field, hidden from people, means a bot: it is thanked
+        and dropped."""
+        if body.trap:
+            return {"ok": True}
+        if not lead_limit.allow(client_of(request)):
+            raise HTTPException(429, "Too many requests. Try again later.")
+        requests_in.add(LeadIn(**body.model_dump(exclude={"trap"})))
+        return {"ok": True}
+
+    @app.get("/review/leads")
+    def leads_list(request: Request) -> list[Lead]:
+        reviewer(request)
+        return requests_in.listed()
+
     # Reports of checkpoint questions (created before the checkpoints are served: they hide retired questions)
     report_limit = RateLimiter(30, 24 * 3600)
 
@@ -2132,6 +2158,7 @@ def _app() -> FastAPI:
         ),
         reviewers=settings.reviewers,
         question_reports=QuestionReportStore(database or settings.accounts_file),
+        leads=LeadStore(database or settings.accounts_file),
         embed_sites=settings.embed_sites,
         embed_dir=settings.api_embed_dir,
         public_url=settings.api_public_url,
