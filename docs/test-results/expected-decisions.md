@@ -136,3 +136,110 @@ modules that state what finishes them; electives are optional, so skipping them 
 | NLP & LLMs · Resources | study | skip | language models matter for translation, but the speech material is in Generative AI |
 | NLP & LLMs · Capstone | skip | — | a RAG task assistant, not speech |
 | AI Software Engineering · Resources, Capstone | skip | — | not the goal |
+
+---
+
+# New learners (current curriculum, 6 December 2026)
+
+Written before any model run on these learners, to check the 6 December prompt on learners it was not changed for.
+Profiles: [2026-12-06-new-learners.yaml](2026-12-06-new-learners.yaml).
+
+## H1 · Physics PhD student, goal: data science
+
+| Module | Expected | Also accepted |
+|---|---|---|
+| Terminal & Algorithmic Basics | prove | skip |
+| Math for AI | prove | skip |
+| Data Foundations | study | prove |
+| Engineering Fundamentals · Electives | skip | study |
+| Software Engineering for AI | study | prove |
+| Applied ML & Deep Learning | study | — |
+| LLM Fundamentals and Agent Workflows | study | skip |
+| Systems, Networking & Data | study | skip |
+| APIs, Containers & Deployment | study | — |
+| Core Systems · Electives | skip | study |
+| Computer Vision · Resources | skip | — |
+| Computer Vision · Capstone | skip | — |
+| Data Science · Resources | study | — |
+| Data Science · Capstone | study | — |
+| Generative AI · Resources | skip | — |
+| Generative AI · Capstone | skip | — |
+| NLP & LLMs · Resources | skip | — |
+| NLP & LLMs · Capstone | skip | — |
+| AI Software Engineering · Resources | skip | — |
+| AI Software Engineering · Capstone | skip | — |
+
+## H2 · DevOps engineer, goal: AI software engineering
+
+| Module | Expected | Also accepted |
+|---|---|---|
+| Terminal & Algorithmic Basics | prove | skip |
+| Math for AI | study | skip |
+| Data Foundations | study | — |
+| Engineering Fundamentals · Electives | skip | study |
+| Software Engineering for AI | prove | skip |
+| Applied ML & Deep Learning | study | — |
+| LLM Fundamentals and Agent Workflows | study | — |
+| Systems, Networking & Data | skip | prove |
+| APIs, Containers & Deployment | skip | prove |
+| Core Systems · Electives | skip | study |
+| Computer Vision · Resources | skip | — |
+| Computer Vision · Capstone | skip | — |
+| Data Science · Resources | skip | — |
+| Data Science · Capstone | skip | — |
+| Generative AI · Resources | skip | — |
+| Generative AI · Capstone | skip | — |
+| NLP & LLMs · Resources | skip | study |
+| NLP & LLMs · Capstone | skip | — |
+| AI Software Engineering · Resources | prove | study |
+| AI Software Engineering · Capstone | study | — |
+
+## H3 · Translator, goal: a document assistant with an LLM
+
+| Module | Expected | Also accepted |
+|---|---|---|
+| Terminal & Algorithmic Basics | study | — |
+| Math for AI | study | — |
+| Data Foundations | study | — |
+| Engineering Fundamentals · Electives | skip | study |
+| Software Engineering for AI | study | — |
+| Applied ML & Deep Learning | study | — |
+| LLM Fundamentals and Agent Workflows | study | — |
+| Systems, Networking & Data | study | skip |
+| APIs, Containers & Deployment | study | — |
+| Core Systems · Electives | skip | study |
+| Computer Vision · Resources | skip | — |
+| Computer Vision · Capstone | skip | — |
+| Data Science · Resources | skip | — |
+| Data Science · Capstone | skip | — |
+| Generative AI · Resources | skip | study |
+| Generative AI · Capstone | skip | — |
+| NLP & LLMs · Resources | study | — |
+| NLP & LLMs · Capstone | study | — |
+| AI Software Engineering · Resources | skip | — |
+| AI Software Engineering · Capstone | skip | — |
+
+## H4 · Computer science undergraduate, goal: vision for self-driving cars
+
+| Module | Expected | Also accepted |
+|---|---|---|
+| Terminal & Algorithmic Basics | prove | study |
+| Math for AI | prove | skip |
+| Data Foundations | study | — |
+| Engineering Fundamentals · Electives | skip | study |
+| Software Engineering for AI | study | — |
+| Applied ML & Deep Learning | study | — |
+| LLM Fundamentals and Agent Workflows | study | skip |
+| Systems, Networking & Data | study | skip |
+| APIs, Containers & Deployment | study | — |
+| Core Systems · Electives | skip | study |
+| Computer Vision · Resources | study | — |
+| Computer Vision · Capstone | study | — |
+| Data Science · Resources | skip | — |
+| Data Science · Capstone | skip | — |
+| Generative AI · Resources | skip | — |
+| Generative AI · Capstone | skip | — |
+| NLP & LLMs · Resources | skip | study |
+| NLP & LLMs · Capstone | skip | — |
+| AI Software Engineering · Resources | skip | — |
+| AI Software Engineering · Capstone | skip | — |

@@ -38,7 +38,27 @@ modules P1 already knows.
 Intermediate versions of the prompt were run the same way (297/300 and 299/300): the first made P2 skip APIs,
 Containers & Deployment in 2 of 5 runs, which the computer vision capstone needs; the capstone rule fixed it.
 
-## Other learners
+## New learners, reference written first
+
+The three profiles above are the ones the prompt was changed for, so their score alone could reflect fitting the
+prompt to them. Four new invented learners ([profiles](2026-12-06-new-learners.yaml)) got reference decisions
+([expected decisions](expected-decisions.md#new-learners-current-curriculum-6-december-2026)) before any model
+run on them: a physics PhD student aiming at data science, a DevOps engineer aiming at AI software engineering, a
+translator who wants an LLM document assistant, and a computer science undergraduate aiming at vision for
+self-driving cars. Five paths each, with the previous and the revised prompt:
+
+| | Previous prompt | Revised prompt |
+|---|---|---|
+| Match | 381 / 400 = 95% | 393 / 400 = 98% |
+| Stable decisions | 70 / 80 = 88% | 70 / 80 = 88% |
+| Suggested level | the same in every run | the same in every run |
+| Applied ML & Deep Learning proved after a tutorial or lectures only | H1 5 of 5, H4 5 of 5 | H1 3 of 5, H4 0 of 5 |
+| H2 proves Data Foundations on the strength of SQL | 3 of 5 | 0 of 5 |
+
+Remaining differences from the reference: H1 proves Applied ML & Deep Learning after a scikit-learn tutorial (3 of
+5; we expected study), and H2 studies four modules of daily work once each (wasteful, not harmful).
+
+## Learners checked by hand
 
 To check that the rules do not change paths they should not, five more invented learners were planned once or
 twice each: a data analyst aiming at data science, an ML engineer aiming at LLM applications, a complete beginner
@@ -49,4 +69,4 @@ proves or skips the modules of their daily work; the beginner studies the whole 
 engineer prove Data Foundations on the strength of SQL, the same reasoning as P1's error. These profiles have no expected decisions, so they are not counted
 above.
 
-Cost of all runs: about $0.15.
+Cost of all runs: about $0.25.

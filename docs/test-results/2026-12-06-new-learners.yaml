@@ -1,0 +1,87 @@
+# Four invented learners for checking the 6 December prompt on learners it was not changed for. None is based on a
+# real person. To run them, append these entries to the profiles list in config/profiles.yaml.
+
+  - id: h1
+    title: "H1 · Physics PhD student, goal: data science"
+    answers:
+      programming:
+        choices: [one_to_three]
+        details: Three years of Python for my PhD, simulations and analysis scripts.
+      hardest_project:
+        choices: [own_small]
+        details: A Monte Carlo simulation package for my thesis, written with NumPy and Matplotlib; only my research group uses it.
+      math:
+        choices: [comfortable]
+        details: Linear algebra, probability and statistics every day in physics.
+      tools:
+        choices: [command_line, git]
+        details: The Linux cluster of our lab and Git for my code. No SQL, no Docker.
+      machine_learning:
+        choices: [tutorial]
+        details: I fitted scikit-learn models in a Kaggle tutorial.
+      goal: Move into industry as a data scientist who forecasts demand and prices from business data.
+      code_check:
+        choices: [b]
+  - id: h2
+    title: "H2 · DevOps engineer, goal: AI software engineering"
+    answers:
+      programming:
+        choices: [over_three]
+        details: Four years of Python and Bash for automation, and Go for small internal tools.
+      hardest_project:
+        choices: [production]
+        details: Our CI/CD platform and the Kubernetes clusters that run forty microservices.
+      math:
+        choices: [faded]
+        details: University calculus and linear algebra, unused for years.
+      tools:
+        choices: [command_line, git, sql, docker, cloud]
+        details: Kubernetes, Terraform, GitHub Actions, PostgreSQL administration and AWS.
+      machine_learning:
+        choices: [none]
+        details: None. I once deployed a model container that another team built.
+      goal: Become an AI software engineer who designs scalable backend systems with AI features.
+      code_check:
+        choices: [b]
+  - id: h3
+    title: "H3 · Translator, goal: a document assistant with an LLM"
+    answers:
+      programming:
+        choices: [course]
+        details: Two months of a free Python course this year.
+      hardest_project:
+        choices: [guided]
+        details: A course exercise that counts word frequencies in a text file.
+      math:
+        choices: [school]
+        details: School maths.
+      tools:
+        choices: [command_line]
+        details: I ran scripts from the terminal in the course. No Git.
+      machine_learning:
+        choices: [none]
+        details: I use ChatGPT and DeepL every day in my translation work.
+      goal: Build an assistant that answers questions about our agency's documents with an LLM and retrieval (RAG).
+      code_check:
+        choices: [a]
+  - id: h4
+    title: "H4 · Computer science undergraduate, goal: vision for self-driving cars"
+    answers:
+      programming:
+        choices: [under_year]
+        details: A year of Python and Java at university, plus small games of my own in Python.
+      hardest_project:
+        choices: [own_small]
+        details: A Pygame platformer that loads its levels from JSON files.
+      math:
+        choices: [comfortable]
+        details: Linear algebra and probability this year, with top grades; I use them in my courses.
+      tools:
+        choices: [command_line, git]
+        details: Git for team assignments and Linux in the university lab.
+      machine_learning:
+        choices: [theory]
+        details: I read about CNNs and watched a deep learning lecture series.
+      goal: Work on computer vision for self-driving cars, detecting objects in camera images.
+      code_check:
+        choices: [b]
