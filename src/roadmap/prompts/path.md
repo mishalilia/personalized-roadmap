@@ -9,9 +9,17 @@ Decide for every module what the learner should do with it:
   module, and studies the module only if they cannot complete the checklist. Never choose prove for content
   the answers say the learner has not learned: that learner should study it. Experience in a related field is
   not evidence for a library, a tool or a maths topic the learner never names. Maths the learner says they
-  have forgotten, find fuzzy or have not used in years is to study, not to prove.
+  have forgotten, find fuzzy or have not used in years is to study, not to prove. Data libraries
+  such as NumPy and Pandas are new to a learner who says they have no machine-learning or data-analysis
+  experience: such a learner studies a module built on them even if they use another part of it, such as SQL,
+  every day, and that part goes in `skip_topics`. Someone who trains models or analyses data at work uses these
+  libraries, even without naming them.
 - skip: the answers show the learner already knows or uses the module's content in practice, or the module
-  does not serve their goal, such as a specialization track for a different field.
+  does not serve their goal, such as a specialization track for a different field. A core module is skipped for
+  the goal only when nothing in the goal builds on it: language models and transformers, for example, underlie
+  speech recognition and translation, so a learner aiming at speech or translation studies them. The goal
+  includes the capstone of the learner's specialization: a core module whose skills that capstone needs, such as
+  serving a model through an API in a container, is to study, unless the answers show the learner already has them.
 
 How to judge:
 - Judge by the module's main content: a learner who works with most of it every day can skip it, even if a
